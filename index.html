@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA vs BELGIUM — Watch Party at Ronny G's</title>
+<meta name="description" content="World Cup Round of 16 watch party. Tonight 7PM CT at Ronny G's.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1120;          /* near-black navy */
+    --panel:#121C33;        /* raised navy panel */
+    --line:#22304F;         /* hairline on navy */
+    --chalk:#EEF1F5;        /* cold off-white */
+    --dim:#8A96AD;          /* muted label */
+    --red:#DA2C43;          /* old glory red */
+    --gold:#D9A72E;         /* sportsbook gold */
+    --display:'Anton', Impact, sans-serif;
+    --cond:'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--chalk);
+    font-family:var(--cond);
+    font-size:18px;
+    overflow-x:hidden;
+  }
+  /* film grain over everything */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit}
+  section{padding:88px 24px;position:relative}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.35em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:18px;
+  }
+  h2{
+    font-family:var(--display);font-size:clamp(40px,6vw,72px);line-height:.95;
+    text-transform:uppercase;letter-spacing:.01em;margin-bottom:36px;
+  }
+  h2 .red{color:var(--red)}
+
+  /* ============ TICKER ============ */
+  .ticker{
+    position:sticky;top:0;z-index:50;background:var(--red);
+    border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-block;animation:scroll 32s linear infinite;padding:10px 0;
+  }
+  .ticker span{
+    font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--chalk);margin:0 28px;
+  }
+  .ticker span b{color:var(--ink)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none}
+    *{transition:none!important}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+    padding:60px 24px;position:relative;
+    background:
+      linear-gradient(160deg, rgba(218,44,67,.12) 0%, transparent 45%),
+      var(--ink);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(115deg, transparent 0 140px, rgba(255,255,255,.02) 140px 141px);
+  }
+  .hero .wrap{width:100%}
+  .kick{
+    font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:24px;
+  }
+  .matchup{
+    font-family:var(--display);text-transform:uppercase;line-height:.88;
+    font-size:clamp(72px,14vw,190px);
+  }
+  .matchup .usa{color:var(--chalk)}
+  .matchup .vs{
+    display:block;font-size:clamp(28px,4vw,52px);color:var(--gold);
+    letter-spacing:.4em;margin:10px 0 6px 8px;
+  }
+  .matchup .bel{
+    color:transparent;-webkit-text-stroke:2px var(--red);
+  }
+  .hero-sub{
+    font-family:var(--cond);font-weight:600;font-size:clamp(18px,2.4vw,26px);
+    text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin-top:28px;
+  }
+  .hero-sub b{color:var(--chalk)}
+
+  /* countdown */
+  .count{
+    display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;
+  }
+  .count .cell{
+    background:var(--panel);border:1px solid var(--line);
+    min-width:104px;padding:18px 14px 14px;text-align:center;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+  .count .num{
+    font-family:var(--display);font-size:clamp(40px,6vw,64px);line-height:1;color:var(--chalk);
+    font-variant-numeric:tabular-nums;
+  }
+  .count .lbl{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--dim);margin-top:8px;
+  }
+  .count.live .num{color:var(--red)}
+  .cta-row{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;font-family:var(--cond);font-weight:700;font-size:19px;
+    text-transform:uppercase;letter-spacing:.14em;text-decoration:none;cursor:pointer;
+    padding:16px 34px;border:none;
+    clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:var(--chalk)}
+  .btn-ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--line)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* angled section divider */
+  .slash{
+    height:64px;background:var(--red);
+    clip-path:polygon(0 60%, 100% 0, 100% 40%, 0 100%);
+    margin:-32px 0;position:relative;z-index:2;
+  }
+
+  /* ============ DETAILS STRIP ============ */
+  .strip{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+  .strip .wrap{
+    display:grid;grid-template-columns:repeat(3,1fr);
+  }
+  .strip .cell{
+    padding:36px 28px;border-left:1px solid var(--line);
+  }
+  .strip .cell:first-child{border-left:none}
+  .strip .k{
+    font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+  }
+  .strip .v{
+    font-family:var(--cond);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;
+  }
+  .strip .v small{display:block;font-weight:500;font-size:16px;color:var(--dim);letter-spacing:.06em;margin-top:4px}
+
+  /* ============ ODDS ============ */
+  .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .ticket{
+    background:var(--panel);border:1px solid var(--line);padding:26px 24px 22px;position:relative;
+  }
+  .ticket::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);
+  }
+  .ticket.fav::before{background:var(--red)}
+  .ticket .tk{
+    font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);
+  }
+  .ticket .odds{
+    font-family:var(--display);font-size:56px;line-height:1;margin:14px 0 8px;color:var(--chalk);
+  }
+  .ticket.fav .odds{color:var(--red)}
+  .ticket .note{font-family:var(--cond);font-weight:500;font-size:16px;color:var(--dim);letter-spacing:.04em}
+  .fineprint{
+    font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:28px;letter-spacing:.05em;line-height:1.7;
+  }
+
+  /* ============ SQUAD ============ */
+  .storyline{
+    background:var(--panel);border-left:5px solid var(--red);padding:28px 30px;margin-bottom:44px;
+  }
+  .storyline .h{
+    font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px;
+  }
+  .storyline p{font-family:var(--cond);font-weight:500;font-size:19px;line-height:1.55;color:var(--dim)}
+  .storyline p b{color:var(--chalk)}
+  .xi{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+  .player{background:var(--ink);padding:18px 16px 15px}
+  .player .pos{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+  .player .nm{font-family:var(--cond);font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.03em;margin-top:6px;line-height:1.1}
+  .player.hot{background:var(--red)}
+  .player.hot .pos{color:var(--ink)}
+  .xi-note{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:14px;letter-spacing:.05em}
+
+  /* ============ MENU ============ */
+  .menu-list{border-top:1px solid var(--line)}
+  .dish{
+    display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    padding:20px 4px;border-bottom:1px solid var(--line);
+  }
+  .dish .nm{font-family:var(--cond);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.04em}
+  .dish .tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink);background:var(--gold);padding:3px 8px;margin-left:12px;vertical-align:middle;
+  }
+  .dish .ds{font-family:var(--cond);font-weight:500;font-size:16px;color:var(--dim);text-align:right;max-width:46%}
+
+  /* ============ MAP ============ */
+  .mapbox{border:1px solid var(--line);background:var(--panel)}
+  .mapbox iframe{display:block;width:100%;height:420px;border:0;filter:grayscale(.35) contrast(1.05)}
+  .map-cta{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}
+
+  /* ============ RSVP ============ */
+  .rsvp{background:var(--panel);border-top:1px solid var(--line)}
+  .headcount{
+    font-family:var(--display);font-size:clamp(80px,12vw,150px);line-height:1;color:var(--red);
+  }
+  .headcount-lbl{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:40px}
+  .rsvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .field{margin-bottom:20px}
+  .field label{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:8px;
+  }
+  .field input{
+    width:100%;background:var(--ink);border:1px solid var(--line);color:var(--chalk);
+    font-family:var(--cond);font-weight:600;font-size:20px;padding:14px 16px;letter-spacing:.03em;
+  }
+  .field input:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+  .roster-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 4px;border-bottom:1px solid var(--line);
+  }
+  .roster-item .who{font-family:var(--cond);font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.04em}
+  .roster-item .who small{font-weight:500;color:var(--dim);font-size:15px;margin-left:10px;text-transform:none}
+  .roster-item button{
+    background:none;border:none;color:var(--dim);font-family:var(--mono);font-size:12px;
+    cursor:pointer;letter-spacing:.1em;padding:4px 8px;
+  }
+  .roster-item button:hover{color:var(--red)}
+  .empty{font-family:var(--mono);font-size:13px;color:var(--dim);padding:24px 0;letter-spacing:.06em}
+  .share-note{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:18px;line-height:1.8;letter-spacing:.04em}
+
+  footer{
+    padding:56px 24px;text-align:center;border-top:1px solid var(--line);
+  }
+  footer .big{
+    font-family:var(--display);font-size:clamp(28px,5vw,54px);text-transform:uppercase;line-height:1;
+  }
+  footer .big span{color:var(--red)}
+  footer .sm{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;margin-top:16px}
+
+  @media (max-width:760px){
+    .strip .wrap{grid-template-columns:1fr}
+    .strip .cell{border-left:none;border-top:1px solid var(--line)}
+    .strip .cell:first-child{border-top:none}
+    .rsvp-grid{grid-template-columns:1fr}
+    .dish{flex-direction:column;align-items:flex-start;gap:6px}
+    .dish .ds{text-align:left;max-width:100%}
+    section{padding:64px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ROTATING JUMBOTRON TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">FIFA World Cup 2026 &middot; Round of 16 &middot; Lumen Field, Seattle</div>
+    <h1 class="matchup">
+      <span class="usa">USA</span>
+      <span class="vs">&mdash; versus &mdash;</span>
+      <span class="bel">Belgium</span>
+    </h1>
+    <p class="hero-sub">Tonight &middot; <b>7:00 PM CT</b> &middot; watching at <b>Ronny G's</b> &middot; Sawdust Rd &middot; on <b>FOX</b></p>
+
+    <div class="count" id="countdown" role="timer" aria-label="Countdown to kickoff">
+      <div class="cell"><div class="num" id="cd-h">--</div><div class="lbl">Hours</div></div>
+      <div class="cell"><div class="num" id="cd-m">--</div><div class="lbl">Minutes</div></div>
+      <div class="cell"><div class="num" id="cd-s">--</div><div class="lbl">Seconds</div></div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-red" href="#rsvp">I'm In &mdash; RSVP</a>
+      <a class="btn btn-ghost" href="#map">Get Directions</a>
+    </div>
+  </div>
+</header>
+
+<div class="slash"></div>
+
+<!-- DETAILS STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="cell">
+      <div class="k">When</div>
+      <div class="v">Tonight, Mon July 6<small>Kickoff 7:00 PM Central &middot; get there early for tables</small></div>
+    </div>
+    <div class="cell">
+      <div class="k">What</div>
+      <div class="v">USA vs Belgium<small>World Cup knockout round &middot; win or go home</small></div>
+    </div>
+    <div class="cell">
+      <div class="k">Where</div>
+      <div class="v">Ronny G's<small>1027 Sawdust Rd Ste 400, The Woodlands, TX</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ODDS -->
+<section id="odds">
+  <div class="wrap">
+    <div class="eyebrow">The Board</div>
+    <h2>Tonight's <span class="red">Lines</span></h2>
+    <div class="tickets">
+      <div class="ticket fav">
+        <div class="tk">Moneyline &middot; USA</div>
+        <div class="odds">+150</div>
+        <div class="note">90-minute result</div>
+      </div>
+      <div class="ticket">
+        <div class="tk">Moneyline &middot; Belgium</div>
+        <div class="odds">+180</div>
+        <div class="note">90-minute result</div>
+      </div>
+      <div class="ticket">
+        <div class="tk">Draw</div>
+        <div class="odds">+240</div>
+        <div class="note">After 90 minutes</div>
+      </div>
+      <div class="ticket">
+        <div class="tk">Total Goals</div>
+        <div class="odds">O/U 2.5</div>
+        <div class="note">Over -154 / Under +126</div>
+      </div>
+      <div class="ticket fav">
+        <div class="tk">Balogun Anytime Scorer</div>
+        <div class="odds">+165</div>
+        <div class="note">3 goals this tournament</div>
+      </div>
+      <div class="ticket">
+        <div class="tk">USA To Advance</div>
+        <div class="odds">-124</div>
+        <div class="note">Incl. extra time / penalties</div>
+      </div>
+    </div>
+    <p class="fineprint">Lines as of Monday afternoon &mdash; they move. For entertainment purposes among friends. 21+ to wager for real. 1-800-GAMBLER.</p>
+  </div>
+</section>
+
+<div class="slash"></div>
+
+<!-- SQUAD -->
+<section id="squad">
+  <div class="wrap">
+    <div class="eyebrow">Squad Watch</div>
+    <h2>The <span class="red">Storyline</span></h2>
+    <div class="storyline">
+      <div class="h">Balogun is BACK.</div>
+      <p><b>Folarin Balogun's red card ban was suspended by FIFA on Sunday</b> &mdash; the tournament's hottest American striker (3 goals) plays tonight. Pulisic shook off the calf issue and went 88 minutes in the last match. Revenge narrative fully loaded: Belgium knocked the USA out in 2014. Quarterfinals on the line for the first time since 2002.</p>
+    </div>
+    <div class="xi">
+      <div class="player"><div class="pos">GK</div><div class="nm">Freese</div></div>
+      <div class="player"><div class="pos">RB</div><div class="nm">Freeman</div></div>
+      <div class="player"><div class="pos">CB</div><div class="nm">Richards</div></div>
+      <div class="player"><div class="pos">CB</div><div class="nm">Ream (C)</div></div>
+      <div class="player"><div class="pos">LB</div><div class="nm">Robinson</div></div>
+      <div class="player"><div class="pos">MID</div><div class="nm">McKennie</div></div>
+      <div class="player"><div class="pos">MID</div><div class="nm">Adams</div></div>
+      <div class="player"><div class="pos">MID</div><div class="nm">Tillman</div></div>
+      <div class="player"><div class="pos">WING</div><div class="nm">Dest</div></div>
+      <div class="player hot"><div class="pos">ST &middot; He plays</div><div class="nm">Balogun</div></div>
+      <div class="player"><div class="pos">WING</div><div class="nm">Pulisic</div></div>
+    </div>
+    <p class="xi-note">Projected XI per ESPN &mdash; Pochettino has made 9 changes between matches before, so no promises.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="eyebrow">Fuel</div>
+    <h2>Order <span class="red">This</span></h2>
+    <div class="menu-list">
+      <div class="dish"><div class="nm">Wings<span class="tag">Crowd Favorite</span></div><div class="ds">Some of the best in Houston &mdash; get multiple orders for the table</div></div>
+      <div class="dish"><div class="nm">Fried Pickles</div><div class="ds">Mandatory table starter</div></div>
+      <div class="dish"><div class="nm">Italian Beef</div><div class="ds">The regulars' pick</div></div>
+      <div class="dish"><div class="nm">Chicago Dog</div><div class="ds">House specialty</div></div>
+      <div class="dish"><div class="nm">Beer Brat</div><div class="ds">Pairs with anything on draft</div></div>
+      <div class="dish"><div class="nm">Reuben</div><div class="ds">Frequently called one of the best around</div></div>
+      <div class="dish"><div class="nm">Fried Mushrooms</div><div class="ds">Split it, thank us later</div></div>
+      <div class="dish"><div class="nm">Cold Drafts<span class="tag">Obviously</span></div><div class="ds">Local craft + the national standards</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="slash"></div>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="eyebrow">Get There</div>
+    <h2>Ronny <span class="red">G's</span></h2>
+    <div class="mapbox">
+      <iframe
+        title="Map to Ronny G's"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Ronny+G's+1027+Sawdust+Rd+Suite+400+The+Woodlands+TX+77380&output=embed">
+      </iframe>
+    </div>
+    <div class="map-cta">
+      <a class="btn btn-red" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/dir/?api=1&destination=Ronny+G's+1027+Sawdust+Rd+Suite+400+The+Woodlands+TX+77380">
+        Open Directions
+      </a>
+      <a class="btn btn-ghost" href="tel:+13468310953">Call the Bar</a>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp" id="rsvp">
+  <div class="wrap">
+    <div class="eyebrow">Roll Call</div>
+    <h2>Who's <span class="red">In?</span></h2>
+    <div class="headcount" id="headcount">0</div>
+    <div class="headcount-lbl">Confirmed on this device</div>
+
+    <div class="rsvp-grid">
+      <div>
+        <div class="field">
+          <label for="rName">Name</label>
+          <input id="rName" type="text" maxlength="30" placeholder="Kup" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rCount">Headcount (you + guests)</label>
+          <input id="rCount" type="number" min="1" max="20" value="1">
+        </div>
+        <button class="btn btn-red" id="rsvpBtn" type="button">Lock It In</button>
+        <p class="share-note">
+          RSVPs save in this browser only &mdash; so after you lock in, hit the button below to blast the group chat and everyone confirms in one thread.
+        </p>
+        <div style="margin-top:16px">
+          <button class="btn btn-ghost" id="shareBtn" type="button">Copy Invite for Group Chat</button>
+        </div>
+      </div>
+      <div>
+        <div id="rosterList"><div class="empty">Nobody locked in yet. Don't be that guy.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">Quarterfinals or <span>Bust.</span></div>
+  <div class="sm">USA vs Belgium &middot; 7PM CT &middot; Ronny G's &middot; Be There</div>
+</footer>
+
+<script>
+/* ---------- TICKER ---------- */
+const items = [
+  ['USA ML','+150'],['BEL ML','+180'],['DRAW','+240'],['O/U','2.5 GOALS'],
+  ['BALOGUN ANYTIME','+165'],['USA TO ADVANCE','-124'],
+  ['WINGS','ORDER 2X'],['FRIED PICKLES','TABLE STARTER'],['ITALIAN BEEF','REGULARS\u2019 PICK'],
+  ['CHICAGO DOG','HOUSE SPECIAL'],['BEER BRAT','ON DECK'],['COLD DRAFTS','FLOWING'],
+  ['KICKOFF','7:00 PM CT'],['VENUE','RONNY G\u2019S \u00B7 SAWDUST RD'],['TV','FOX']
+];
+const seq = items.map(([k,v]) => `<span>${k} <b>${v}</b></span>`).join('');
+document.getElementById('tickerTrack').innerHTML = seq + seq; /* duplicate for seamless loop */
+
+/* ---------- COUNTDOWN ---------- */
+const kickoff = new Date('2026-07-06T19:00:00-05:00').getTime();
+const h = document.getElementById('cd-h'), m = document.getElementById('cd-m'), s = document.getElementById('cd-s');
+const box = document.getElementById('countdown');
+function tick(){
+  const diff = kickoff - Date.now();
+  if (diff <= 0){
+    box.classList.add('live');
+    h.textContent='LIVE'; m.textContent='GO'; s.textContent='USA';
+    return;
+  }
+  const hrs = Math.floor(diff/3600000);
+  const mins = Math.floor(diff%3600000/60000);
+  const secs = Math.floor(diff%60000/1000);
+  h.textContent = String(hrs).padStart(2,'0');
+  m.textContent = String(mins).padStart(2,'0');
+  s.textContent = String(secs).padStart(2,'0');
+  setTimeout(tick, 1000);
+}
+tick();
+
+/* ---------- RSVP (localStorage, per-device) ---------- */
+const KEY = 'usa-bel-rsvp';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){} }
+function render(){
+  const list = load();
+  const total = list.reduce((n,r)=>n + r.count, 0);
+  document.getElementById('headcount').textContent = total;
+  const el = document.getElementById('rosterList');
+  if (!list.length){
+    el.innerHTML = '<div class="empty">Nobody locked in yet. Don\u2019t be that guy.</div>';
+    return;
+  }
+  el.innerHTML = list.map((r,i)=>`
+    <div class="roster-item">
+      <div class="who">${escapeHtml(r.name)}<small>${r.count > 1 ? '+' + (r.count-1) + ' guest' + (r.count>2?'s':'') : 'solo'}</small></div>
+      <button type="button" data-i="${i}" aria-label="Remove ${escapeHtml(r.name)}">REMOVE</button>
+    </div>`).join('');
+  el.querySelectorAll('button').forEach(b=>{
+    b.onclick = () => { const l = load(); l.splice(+b.dataset.i,1); save(l); render(); };
+  });
+}
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('rsvpBtn').onclick = () => {
+  const name = document.getElementById('rName').value.trim();
+  const count = Math.max(1, Math.min(20, parseInt(document.getElementById('rCount').value,10) || 1));
+  if (!name){ document.getElementById('rName').focus(); return; }
+  const list = load();
+  list.push({name, count});
+  save(list); render();
+  document.getElementById('rName').value=''; document.getElementById('rCount').value=1;
+};
+document.getElementById('shareBtn').onclick = async (e) => {
+  const msg = `🇺🇸 USA vs BELGIUM — World Cup Round of 16
+TONIGHT 7PM CT @ Ronny G's (1027 Sawdust Rd, The Woodlands)
+Balogun plays. Quarterfinals on the line. RSVP + details:
+${location.href.split('#')[0]}`;
+  try{
+    await navigator.clipboard.writeText(msg);
+    e.target.textContent = 'Copied — Paste in the Chat';
+    setTimeout(()=> e.target.textContent = 'Copy Invite for Group Chat', 2500);
+  }catch(err){
+    prompt('Copy this:', msg);
+  }
+};
+render();
+</script>
+</body>
+</html>
